@@ -1,0 +1,826 @@
+.buyer-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  font-size: 1.2rem;
+  color: #666;
+}
+
+.buyer-page {
+  min-height: 100vh;
+  background: #f0f2f5;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.buyer-header {
+  background: #1a1a2e;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+}
+
+.buyer-header-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5em;
+}
+
+.buyer-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.buyer-brand-icon {
+  color: #3498db;
+  font-size: 1.2rem;
+}
+
+.buyer-nav {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+
+.buyer-nav a {
+  color: rgba(255,255,255,0.8);
+  text-decoration: none;
+  font-size: 0.95rem;
+  padding: 0.4em 0.8em;
+  border-radius: 6px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.buyer-nav a:hover {
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+}
+
+.buyer-dropdown-wrap {
+  position: relative;
+}
+
+.buyer-user-icon {
+  font-size: 2rem;
+  color: rgba(255,255,255,0.85);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.buyer-user-icon:hover {
+  color: #fff;
+}
+
+.buyer-dropdown {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  min-width: 170px;
+  overflow: hidden;
+  border: 1px solid rgba(0,0,0,0.08);
+  animation: buyerFadeDown 0.2s ease;
+}
+
+@keyframes buyerFadeDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.buyer-dropdown a,
+.buyer-dropdown button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  color: #333;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: background 0.2s;
+  width: 100%;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+.buyer-dropdown a:hover,
+.buyer-dropdown button:hover {
+  background: #f5f5f5;
+  color: #3498db;
+}
+
+.buyer-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 85px 24px 48px;
+}
+
+.buyer-welcome {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  border-radius: 16px;
+  padding: 2em 2.5em;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5em;
+  flex-wrap: wrap;
+  gap: 1em;
+}
+
+.buyer-welcome h1 {
+  font-size: 1.6em;
+  font-weight: 600;
+  margin-bottom: 0.3em;
+}
+
+.buyer-welcome p {
+  font-size: 0.95rem;
+  opacity: 0.75;
+}
+
+.buyer-browse-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #3498db;
+  color: #fff;
+  padding: 0.7em 1.5em;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background 0.2s, transform 0.2s;
+  white-space: nowrap;
+}
+
+.buyer-browse-btn:hover {
+  background: #2980b9;
+  transform: translateY(-2px);
+}
+
+
+.buyer-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1em;
+  margin-bottom: 2em;
+}
+
+.buyer-stat-card {
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #eaeaea;
+  padding: 1.25em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.buyer-stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.buyer-stat-number {
+  font-size: 2em;
+  font-weight: 700;
+  color: #3498db;
+}
+
+.buyer-stat-label {
+  font-size: 0.85rem;
+  color: #888;
+}
+
+.buyer-saved-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.4em;
+  font-weight: 600;
+  color: #1a1a2e;
+  margin-bottom: 1em;
+}
+
+.buyer-heart-icon {
+  color: #e74c3c;
+  font-size: 1.1rem;
+}
+
+.buyer-empty {
+  text-align: center;
+  padding: 4em 2em;
+  background: #fff;
+  border-radius: 16px;
+  border: 1px dashed #ddd;
+}
+
+.buyer-empty-icon {
+  font-size: 3rem;
+  color: #ffd0d0;
+  margin-bottom: 0.5em;
+}
+
+.buyer-empty p {
+  color: #888;
+  margin-bottom: 1.5em;
+  font-size: 1.05rem;
+}
+
+
+.buyer-properties-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5em;
+}
+
+.buyer-property-card {
+  background: #fff;
+  border-radius: 14px;
+  border: 1px solid #eaeaea;
+  overflow: hidden;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.buyer-property-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.1);
+}
+
+.buyer-property-img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.buyer-property-info {
+  padding: 1.1em;
+}
+
+.buyer-property-info h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1a1a2e;
+  margin-bottom: 6px;
+}
+
+.buyer-property-price {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #3498db;
+  margin-bottom: 4px;
+}
+
+.buyer-property-location {
+  font-size: 0.85rem;
+  color: #888;
+  margin-bottom: 10px;
+}
+
+.buyer-property-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.buyer-btn-view,
+.buyer-btn-remove {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0.4em 1em;
+  border-radius: 50px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: background 0.2s, transform 0.2s;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+}
+
+.buyer-btn-view {
+  background: #3498db;
+  color: #fff;
+}
+
+.buyer-btn-view:hover {
+  background: #2980b9;
+  transform: translateY(-1px);
+}
+
+.buyer-btn-remove {
+  background: #fff0f0;
+  color: #e74c3c;
+  border: 1px solid #ffd0d0;
+}
+
+.buyer-btn-remove:hover {
+  background: #ffe0e0;
+}
+
+
+@media (max-width: 768px) {
+  .buyer-welcome {
+    flex-direction: column;
+    text-align: center;
+  }
+  .buyer-welcome h1 { font-size: 1.3em; }
+  .buyer-properties-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.buyer-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  font-size: 1.2rem;
+  color: #666;
+}
+
+.buyer-page {
+  min-height: 100vh;
+  background: #f0f2f5;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.buyer-header {
+  background: #1a1a2e;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+}
+
+.buyer-header-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5em;
+}
+
+.buyer-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.buyer-brand-icon {
+  color: #3498db;
+  font-size: 1.2rem;
+}
+
+.buyer-nav {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+
+.buyer-nav a {
+  color: rgba(255,255,255,0.8);
+  text-decoration: none;
+  font-size: 0.95rem;
+  padding: 0.4em 0.8em;
+  border-radius: 6px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.buyer-nav a:hover {
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+}
+
+.buyer-dropdown-wrap {
+  position: relative;
+}
+
+.buyer-user-icon {
+  font-size: 2rem;
+  color: rgba(255,255,255,0.85);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.buyer-user-icon:hover {
+  color: #fff;
+}
+
+.buyer-dropdown {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  min-width: 170px;
+  overflow: hidden;
+  border: 1px solid rgba(0,0,0,0.08);
+  animation: buyerFadeDown 0.2s ease;
+}
+
+@keyframes buyerFadeDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.buyer-dropdown a,
+.buyer-dropdown button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  color: #333;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: background 0.2s;
+  width: 100%;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+.buyer-dropdown a:hover,
+.buyer-dropdown button:hover {
+  background: #f5f5f5;
+  color: #3498db;
+}
+
+.buyer-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 85px 24px 48px;
+}
+
+.buyer-welcome {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  border-radius: 16px;
+  padding: 2em 2.5em;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5em;
+  flex-wrap: wrap;
+  gap: 1em;
+}
+
+.buyer-welcome h1 {
+  font-size: 1.6em;
+  font-weight: 600;
+  margin-bottom: 0.3em;
+}
+
+.buyer-welcome p {
+  font-size: 0.95rem;
+  opacity: 0.75;
+}
+
+.buyer-browse-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #3498db;
+  color: #fff;
+  padding: 0.7em 1.5em;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background 0.2s, transform 0.2s;
+  white-space: nowrap;
+}
+
+.buyer-browse-btn:hover {
+  background: #2980b9;
+  transform: translateY(-2px);
+}
+
+.buyer-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1em;
+  margin-bottom: 2em;
+}
+
+.buyer-stat-card {
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #eaeaea;
+  padding: 1.25em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.buyer-stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.buyer-stat-number {
+  font-size: 2em;
+  font-weight: 700;
+  color: #3498db;
+}
+
+.buyer-stat-label {
+  font-size: 0.85rem;
+  color: #888;
+}
+
+.buyer-saved-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.4em;
+  font-weight: 600;
+  color: #1a1a2e;
+  margin-bottom: 1em;
+}
+
+.buyer-heart-icon {
+  color: #e74c3c;
+  font-size: 1.1rem;
+}
+
+.buyer-empty {
+  text-align: center;
+  padding: 4em 2em;
+  background: #fff;
+  border-radius: 16px;
+  border: 1px dashed #ddd;
+}
+
+.buyer-empty-icon {
+  font-size: 3rem;
+  color: #ffd0d0;
+  margin-bottom: 0.5em;
+}
+
+.buyer-empty p {
+  color: #888;
+  margin-bottom: 1.5em;
+  font-size: 1.05rem;
+}
+
+.buyer-properties-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5em;
+}
+
+.buyer-property-card {
+  background: #fff;
+  border-radius: 14px;
+  border: 1px solid #eaeaea;
+  overflow: hidden;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.buyer-property-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.1);
+}
+
+.buyer-property-img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.buyer-property-info {
+  padding: 1.1em;
+}
+
+.buyer-property-info h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1a1a2e;
+  margin-bottom: 6px;
+}
+
+.buyer-property-price {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #3498db;
+  margin-bottom: 4px;
+}
+
+.buyer-property-location {
+  font-size: 0.85rem;
+  color: #888;
+  margin-bottom: 10px;
+}
+
+.buyer-property-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.buyer-btn-view,
+.buyer-btn-remove {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0.4em 1em;
+  border-radius: 50px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: background 0.2s, transform 0.2s;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+}
+
+.buyer-btn-view {
+  background: #3498db;
+  color: #fff;
+}
+
+.buyer-btn-view:hover {
+  background: #2980b9;
+  transform: translateY(-1px);
+}
+
+.buyer-btn-remove {
+  background: #fff0f0;
+  color: #e74c3c;
+  border: 1px solid #ffd0d0;
+}
+
+.buyer-btn-remove:hover {
+  background: #ffe0e0;
+}
+
+@media (max-width: 768px) {
+  .buyer-welcome {
+    flex-direction: column;
+    text-align: center;
+  }
+  .buyer-welcome h1 { font-size: 1.3em; }
+  .buyer-properties-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* My Inquiries Section */
+.buyer-inquiries-section {
+  margin-top: 40px;
+}
+
+.buyer-inquiries-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.buyer-inquiry-icon {
+  color: #2563eb;
+}
+
+.buyer-inquiries-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 22px;
+}
+
+.buyer-inquiry-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.buyer-inquiry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.buyer-inquiry-header h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.buyer-inquiry-status {
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.buyer-inquiry-status.status-new {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.buyer-inquiry-status.status-contacted {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.buyer-inquiry-status.status-closed {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.buyer-inquiry-location,
+.buyer-inquiry-price {
+  margin: 10px 0;
+  color: #555;
+}
+
+.buyer-inquiry-price {
+  font-weight: 700;
+  color: #111827;
+}
+
+.buyer-inquiry-view {
+  display: inline-block;
+  margin: 5px 0 15px;
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.buyer-inquiry-view:hover {
+  text-decoration: underline;
+}
+
+.buyer-inquiry-message {
+  background: #f8fafc;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 10px;
+}
+
+.buyer-inquiry-message p {
+  margin: 8px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.buyer-inquiry-contact p {
+  margin: 10px 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.buyer-inquiry-date {
+  color: #777;
+  font-size: 13px;
+  margin-top: 15px;
+  border-top: 1px solid #eee;
+  padding-top: 12px;
+}
+
+@media (max-width: 600px) {
+  .buyer-inquiry-header {
+    flex-direction: column;
+  }
+}
+.buyer-inquiry-img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}

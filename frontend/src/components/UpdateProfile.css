@@ -1,0 +1,131 @@
+/* Update Profile Page */
+.update-profile-page {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 20px 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background:
+    linear-gradient(rgba(15, 23, 42, 0.6), rgba(15, 23, 42, 0.6)),
+    url("https://winworldrealty.in/wp-content/uploads/2024/02/Anant-Raj-To-Build-A-Luxury-Housing-Project-In-Sector-63A-Gurugram.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  box-sizing: border-box;
+}
+
+/* Profile Card */
+.update-profile-page .update-profile-container {
+  width: 100%;
+  max-width: 420px;
+  min-width: 0;
+  padding: 25px 20px;
+  box-sizing: border-box;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.95);
+}
+
+/* Heading */
+.update-profile-page .update-profile-container h2 {
+    color: #1e293b;
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+    text-align: center;
+}
+
+.update-profile-page .subtitle {
+  color: #64748b;
+  margin-bottom: 25px;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+/* Form Group */
+.update-profile-page .form-group {
+  margin-bottom: 18px;
+  text-align: left;
+}
+
+.update-profile-page .form-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: #334155;
+  font-weight: 600;
+}
+
+/* Inputs */
+.update-profile-page .form-group input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 15px;
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+}
+
+.update-profile-page .form-group input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 10px rgba(37, 99, 235, 0.2);
+}
+
+/* Button */
+.update-profile-page button {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 10px;
+  background: #2563eb;
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.update-profile-page button:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+/* Error Message */
+.update-profile-page .error {
+  color: #dc2626;
+  margin-bottom: 15px;
+  font-size: 0.95rem;
+}
+
+/* Success Message */
+.update-profile-page .success {
+  color: #16a34a;
+  margin-bottom: 15px;
+  font-size: 0.95rem;
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+
+    .update-profile-page{
+        padding: 16px 12px;
+        align-items: center;
+    }
+
+
+  .update-profile-page .update-profile-container {
+    padding: 25px;
+    margin: 15px;
+    max-width: 100%;
+    padding: 20px 16px;
+  }
+
+  .update-profile-page .update-profile-container h2 {
+    font-size: 1.7rem;
+  }
+
+  .update-profile-page button{
+        max-width: 100%;
+}
+}

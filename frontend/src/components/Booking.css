@@ -1,0 +1,189 @@
+.booking-pageWrap {
+  font-family: "Roboto", sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 30px;
+  color: black;
+   background:
+        linear-gradient(
+            rgba(255,255,255,0.15),
+            rgba(255,255,255,0.15)
+        ),
+        url('images/book.png');
+         background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  min-height: 100vh;
+}
+
+.booking-title {
+  text-align: center;
+  margin-bottom: 2em;
+}
+
+.booking-title h1 {
+  margin: 0;
+  font-size: 2em;
+}
+
+.booking-title h2 {
+  margin: 0;
+  font-size: 1em;
+  font-weight: 300;
+}
+
+.booking-card {
+  width: 300px;
+  height: 180px;
+  font-size: 16px;
+  color: white;
+  background: linear-gradient(
+    135deg,
+    #0f172a 0%,
+    #1e3a8a 50%,
+    #2563eb 100%
+);
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  margin-bottom: 2em;
+  position: relative;
+}
+
+.booking-cardfront {
+  padding: 1em;
+  position: relative;
+}
+
+.Debit {
+  position: absolute;
+  transform: rotate(-90deg);
+  right: 0.5em;
+  top: 2em;
+  font-size: 0.8em;
+}
+
+.chip {
+  position: absolute;
+  left: 1.5em;
+  top: 30%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: auto;
+
+
+}
+
+.booking-card-section {
+  width: fit-content;
+  margin: 0.5em 0;
+}
+
+#account-number-display {
+  font-size: 1.2em;
+  padding: 30px;
+  margin-top: 50px;
+}
+
+#name-display {
+  position: absolute;
+  left: 1.5em;
+  bottom: 1em;
+}
+
+.booking-inputs {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    max-width: 450px;
+}
+
+
+.booking-inputs label {
+    font-size: 14px;
+    font-weight: 600;
+
+    color: #1e293b;
+
+    margin-bottom: 6px;
+}
+
+
+.booking-inputs input {
+    width: 100%;
+
+    padding: 12px 15px;
+
+    margin-bottom: 15px;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+
+    background: #ffffff;
+
+    color: #1e293b;
+
+    font-size: 1rem;
+
+    transition: all 0.3s ease;
+
+    box-sizing: border-box;
+}
+
+.booking-inputs input::placeholder {
+    color: #94a3b8;
+}
+
+.booking-inputs input:hover {
+    border-color: #60a5fa;
+
+    box-shadow:
+        0 4px 12px rgba(37, 99, 235, 0.10);
+}
+
+
+.booking-inputs input:focus {
+    outline: none;
+
+    border-color: #2563eb;
+
+    box-shadow:
+        0 0 12px rgba(37, 99, 235, 0.20);
+
+    transform: translateY(-2px);
+}
+
+
+.booking-dateCCV {
+    display: flex;
+    gap: 15px;
+}
+
+.booking-dateCCV .date,
+.booking-dateCCV .CCV {
+    flex: 1;
+}
+
+.booking-dateCCV input {
+    text-align: center;
+}
+
+.submit-btn {
+  align-self: flex-end;
+  padding: 10px 20px;
+  border: none;
+  color: white;
+  font-size: 1rem;
+  background-color: #10E5BC;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+}
+
+.submit-btn:disabled {
+  background-color: #1e11e2;
+  cursor: not-allowed;
+}

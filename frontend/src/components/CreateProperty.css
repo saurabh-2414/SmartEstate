@@ -1,0 +1,319 @@
+.create-property-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 40px 20px;
+
+    background:
+        linear-gradient(
+            rgba(15, 23, 42, 0.60),
+            rgba(15, 23, 42, 0.60)
+        ),
+        url('./images/cpnew.png');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.create-property-container {
+    width: 100%;
+    max-width: 950px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+.create-property-title {
+    text-align: center;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 10px;
+}
+
+.create-property-subtitle {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 35px;
+}
+
+.create-property-form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.create-property-input,
+.create-property-textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 15px;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+}
+
+.create-property-input:focus,
+.create-property-textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow:
+        0 0 10px rgba(37, 99, 235, 0.15);
+}
+.create-property-textarea {
+    resize: vertical;
+    min-height: 120px;
+    grid-column: span 2;
+}
+
+.create-property-input[type="file"] {
+    padding: 10px;
+}
+
+.create-property-button{
+    grid-column: span 2;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: #2563eb;
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.create-property-button:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+
+    .create-property-container {
+        padding: 25px;
+    }
+
+    .create-property-form {
+        grid-template-columns: 1fr;
+    }
+
+    .create-property-button,
+    .create-property-textarea {
+        grid-column: span 1;
+    }
+
+    .create-property-title {
+        font-size: 1.8rem;
+    }
+}
+
+/* =========================================
+   PROPERTY LOCATION SECTION
+========================================= */
+
+.create-property-location {
+    grid-column: span 2;
+    width: 100%;
+}
+
+
+/* Find Location Button */
+
+.find-location-button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 10px;
+
+    background: #2563eb;
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+.find-location-button:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+.find-location-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* =========================================
+   MAP SECTION
+========================================= */
+
+.create-property-map-section {
+    width: 100%;
+    margin-top: 20px;
+    padding: 18px;
+
+    background: #ffffff;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+
+    box-sizing: border-box;
+
+    box-shadow:
+        0 5px 18px rgba(0, 0, 0, 0.08);
+}
+
+
+/* Map Wrapper */
+
+.create-property-map {
+    width: 100%;
+
+    border-radius: 12px;
+    overflow: hidden;
+
+    border: 1px solid #cbd5e1;
+}
+
+
+/* Actual Leaflet Map */
+
+.create-property-map-container {
+    width: 100%;
+    height: 400px;
+}
+
+
+/* =========================================
+   COORDINATES
+========================================= */
+
+.create-map-coordinate-info {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 15px;
+
+    margin-top: 18px;
+}
+
+
+/* Latitude / Longitude Card */
+
+.create-coordinate-item {
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+
+    padding: 12px 15px;
+
+    background: #f8fafc;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+.create-coordinate-item span {
+    color: #64748b;
+
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.create-coordinate-item strong {
+    color: #1e293b;
+
+    font-size: 15px;
+    font-weight: 600;
+}
+
+
+/* Map instruction */
+
+.create-map-help-text {
+    margin: 14px 0 0;
+
+    color: #64748b;
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* Leaflet Popup */
+
+.create-property-map-section
+.leaflet-popup-content {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   TABLET / MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .create-property-location {
+        grid-column: span 1;
+    }
+
+    .create-property-map-section {
+        padding: 12px;
+    }
+
+    .create-property-map-container {
+        height: 320px;
+    }
+
+    .create-map-coordinate-info {
+        grid-template-columns: 1fr;
+    }
+
+    .find-location-button {
+        width: 100%;
+    }
+}
+
+
+/* Small Mobile */
+
+@media (max-width: 480px) {
+
+    .create-property-page {
+        padding: 25px 12px;
+    }
+
+    .create-property-container {
+        padding: 20px 15px;
+        border-radius: 14px;
+    }
+
+    .create-property-map-section {
+        padding: 10px;
+        margin-top: 15px;
+    }
+
+    .create-property-map-container {
+        height: 270px;
+    }
+
+    .create-coordinate-item {
+        padding: 10px 12px;
+    }
+}

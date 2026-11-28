@@ -1,0 +1,159 @@
+.modal {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(15, 23, 42, 0.65);
+
+    backdrop-filter: blur(5px);
+
+    z-index: 1000;
+}
+
+
+.modal-content {
+    width: 90%;
+    max-width: 550px;
+
+    background: #ffffff;
+
+    padding: 30px;
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.15);
+
+    position: relative;
+
+    animation: modalFade 0.3s ease;
+}
+
+@keyframes modalFade {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-content h2 {
+    margin-bottom: 20px;
+
+    color: #1e293b;
+
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.close-button {
+    position: absolute;
+
+    top: 15px;
+    right: 20px;
+
+    font-size: 28px;
+
+    color: #64748b;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+.close-button:hover {
+    color: #dc2626;
+    transform: rotate(90deg);
+}
+
+.modal label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #334155;
+
+    font-weight: 600;
+}
+
+.modal input,
+.modal textarea {
+    width: 100%;
+
+    padding: 12px;
+
+    margin-bottom: 18px;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+
+    font-size: 15px;
+
+    box-sizing: border-box;
+
+    transition: all 0.3s ease;
+}
+
+.modal input:focus,
+.modal textarea:focus {
+    outline: none;
+
+    border-color: #2563eb;
+
+    box-shadow:
+        0 0 10px rgba(37, 99, 235, 0.15);
+}
+
+.modal textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.modal button[type="submit"] {
+    width: 100%;
+
+    padding: 14px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: #2563eb;
+    color: white;
+
+    font-size: 1rem;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+.modal button[type="submit"]:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+/* Disabled State */
+.modal button[type="submit"]:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+}
+
+@media (max-width: 576px) {
+
+    .modal-content {
+        padding: 25px;
+        width: 95%;
+    }
+
+    .modal-content h2 {
+        font-size: 1.5rem;
+    }
+}

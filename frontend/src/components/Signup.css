@@ -1,0 +1,154 @@
+ /* Signup.css */
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Background */
+.signup-container {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 20px 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background:
+        linear-gradient(
+            rgba(15, 23, 42, 0.55),
+            rgba(15, 23, 42, 0.55)
+        ),
+        url('images/sgnew.jpg') ;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    box-sizing: border-box;
+}
+
+/* Signup Card */
+.signup-form {
+    width: 100%;
+    max-width: 420px;
+    min-width: 0;
+    padding: 25px 20px;
+    box-sizing: border-box;
+    border-radius: 20px;
+   background: rgba(255, 255, 255, 0.95);
+}
+
+/* .signup-container input,
+.signup-container textarea,
+.signup-container select{
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+} */
+
+/* Heading */
+.signup-form h1 {
+    color: #1e293b;
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+    text-align: center;
+}
+
+.signup-form p {
+    color: #64748b;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Input Fields */
+.signup-input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border: 1px solid #dbeafe;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    box-sizing: border-box;
+    transition: 0.3s ease;
+}
+
+.signup-input:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 8px rgba(37, 99, 235, 0.2);
+}
+
+/* Button */
+.signup-button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.signup-button:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+/* Error Message */
+.error-message {
+    color: #dc2626;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+/* Links */
+.signup-links {
+    margin-top: 15px;
+}
+
+.signup-links a {
+    color: #2563eb;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.signup-links a:hover {
+    text-decoration: underline;
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .signup-container{
+        padding: 16px 12px;
+        align-items: center;
+    }
+
+    .signup-container form{
+        max-width: 100%;
+        padding: 20px 16px;
+    }
+
+
+    .signup-form {
+        width: 85%;
+        padding: 16px 12px;
+        align-items: center;
+    }
+
+    .signup-form h2 {
+        font-size: 1.6rem;
+    }
+
+    .signup-container button{
+        max-width: 100%;
+    }
+}

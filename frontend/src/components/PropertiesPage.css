@@ -1,0 +1,341 @@
+/* Apply styles specific to PropertiesPage */
+.properties-page {
+  position: relative;
+  font-family: 'Arial', sans-serif;
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  color: #fff;
+  overflow: auto; /* Allow scrolling on the page */
+}
+
+/* Fixed full-screen background video */
+.background-video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1; /* Ensure the video is behind the content */
+  opacity: 0.7; /* Optional: Adjust opacity if needed for better text readability */
+}
+
+/* Styling for the main content container */
+.content-container {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px;
+  text-align: center;
+  overflow: auto; /* Allow content to scroll */
+}
+
+.content-container h1 {
+  font-size: 2.5rem;
+  color: #000;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+/* Search Bar */
+.search-bar {
+    width: 100%;
+    max-width: 700px;
+
+    margin: 0 auto 30px;
+
+    display: flex;
+    align-items: center;
+
+    background: #ffffff;
+
+    border-radius: 50px;
+
+    padding: 8px;
+
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.08);
+
+    transition: all 0.3s ease;
+}
+
+.search-bar:hover {
+    box-shadow:
+        0 12px 25px rgba(37, 99, 235, 0.12);
+}
+
+/* Input */
+.search-bar input {
+    flex: 1;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    padding: 15px 20px;
+
+    font-size: 1rem;
+
+    color: #1e293b;
+}
+
+.search-bar input::placeholder {
+    color: #94a3b8;
+}
+
+/* Search Button */
+.search-button {
+    width: 50px;
+    height: 50px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: #2563eb;
+
+    color: white;
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: all 0.3s ease;
+}
+
+.search-button i {
+    font-size: 18px;
+}
+
+.search-button:hover {
+    background: #1d4ed8;
+    transform: scale(1.05);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+
+    .search-bar {
+        width: 95%;
+    }
+
+    .search-bar input {
+        font-size: 0.95rem;
+    }
+}
+
+
+/* Styling for the property list */
+
+.property-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 20px;
+  padding-bottom: 40px;
+}
+
+/* Styling for each property card */
+.property-card {
+  background: rgba(255, 255, 255, 0.8); /* Semi-transparent background */
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  width: 300px;
+  transition: transform 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+}
+
+.property-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+.image-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.property-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  transition: opacity 0.3s;
+}
+
+.property-card:hover .property-image {
+  opacity: 0.8;
+}
+
+.image-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  text-align: center;
+  padding: 10px;
+}
+
+.no-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  background: #e0e0e0;
+  color: #555;
+  font-size: 1rem;
+}
+
+.property-info {
+  padding: 15px;
+}
+
+.property-type {
+  font-size: 1.2rem;
+  margin: 0;
+  color: #333;
+}
+
+.property-price {
+  font-size: 1.5rem;
+  color: #ff5722;
+  margin: 5px 0;
+}
+
+.property-size,
+.property-address,
+.property-status {
+  margin: 5px 0;
+  color: #444;
+}
+
+
+/* New Explore section — existing styles remain unchanged */
+.smartestate-section,
+.explore-section {
+  width: 100%;
+}
+
+.smartestate-section h1,
+.explore-section h1 {
+  color: #fff;
+  font-size: 2rem;
+  margin-bottom: 12px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+}
+
+.explore-section > p {
+  color: #fff;
+  margin-bottom: 20px;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.7);
+}
+
+.explore-property-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 20px;
+  padding-bottom: 40px;
+}
+
+.explore-property-card {
+  width: 300px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s, box-shadow 0.3s;
+  text-align: left;
+}
+
+.explore-property-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+.explore-image-container {
+  height: 200px;
+  overflow: hidden;
+  background: #e0e0e0;
+}
+
+.explore-property-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+.explore-property-card:hover .explore-property-image {
+  transform: scale(1.05);
+  opacity: 0.85;
+}
+
+.explore-no-image {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #555;
+}
+
+.explore-property-info {
+  padding: 15px;
+  color: #444;
+  overflow-wrap: anywhere;
+}
+
+.explore-property-info h3 {
+  margin: 0 0 10px;
+  color: #333;
+  font-size: 1.15rem;
+}
+
+.explore-property-price {
+  margin: 5px 0;
+  color: #ff5722;
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+
+.explore-source {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.explore-view-button {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: #2563eb;
+  color: #fff;
+  text-decoration: none;
+  transition: background 0.3s;
+  cursor: pointer;
+}
+
+.explore-view-button:hover {
+  background: #1d4ed8;
+}
+
+@media (max-width: 768px) {
+  .explore-property-card {
+    width: min(100%, 350px);
+  }
+
+  .smartestate-section h1,
+  .explore-section h1 {
+    font-size: 1.7rem;
+  }
+}

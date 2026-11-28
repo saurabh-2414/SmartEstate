@@ -1,0 +1,18 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Uploaded files and generated PDFs
+backend/uploads/
+backend/pdfs/
+
+# Logs
+*.log
+
+# Build output
+frontend/build/
+frontend/dist/

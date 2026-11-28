@@ -1,0 +1,336 @@
+.edit-property-page {
+  width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 20px 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background:
+        linear-gradient(
+            rgba(15, 23, 42, 0.60),
+            rgba(15, 23, 42, 0.60)
+        ),
+        url('images/epnew.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    box-sizing: border-box;
+}
+
+.edit-property-container {
+  width: 100%;
+  max-width: 950px;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+.edit-property-container h1 {
+  text-align: center;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 10px;
+}
+
+.edit-property-subtitle {
+  text-align: center;
+  color: #64748b;
+  margin-bottom: 30px;
+}
+
+.edit-property-form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  margin-bottom: 8px;
+  color: #334155;
+  font-weight: 600;
+}
+
+.edit-property-input,
+.edit-property-textarea,
+.edit-property-file {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 15px;
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+}
+
+.edit-property-input:focus,
+.edit-property-textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 10px rgba(37, 99, 235, 0.15);
+}
+
+.edit-property-textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.full-width {
+  grid-column: span 2;
+}
+
+.edit-property-file {
+  padding: 10px;
+}
+
+.edit-property-button {
+  grid-column: span 2;
+  padding: 14px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* ================================
+   PROPERTY LOCATION MAP
+================================ */
+
+.find-location-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 8px;
+  padding: 11px 22px;
+
+  border: none;
+  border-radius: 8px;
+
+  background: #2563eb;
+  color: #ffffff;
+
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.find-location-button:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.18);
+}
+
+.find-location-button:active {
+  transform: translateY(0);
+}
+
+.find-location-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Map section */
+
+.edit-property-map-section {
+  width: 100%;
+  margin-top: 20px;
+  padding: 18px;
+
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+
+  box-sizing: border-box;
+}
+
+/* Map wrapper */
+
+.edit-property-map {
+  width: 100%;
+  overflow: hidden;
+
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+/* Leaflet map */
+
+.edit-property-map-container {
+  width: 100%;
+  height: 400px;
+}
+
+/* Coordinates */
+
+.map-coordinate-info {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+
+  margin-top: 18px;
+}
+
+.coordinate-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  padding: 12px 15px;
+
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.coordinate-item span {
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.coordinate-item strong {
+  color: #1e293b;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* Help message */
+
+.map-help-text {
+  margin: 14px 0 0;
+
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Leaflet popup */
+
+.edit-property-map-section .leaflet-popup-content {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .edit-property-map-container {
+    height: 320px;
+  }
+
+  .map-coordinate-info {
+    grid-template-columns: 1fr;
+  }
+
+  .edit-property-map-section {
+    padding: 12px;
+  }
+
+  .find-location-button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .edit-property-map-container {
+    height: 270px;
+  }
+
+  .edit-property-map-section {
+    margin-top: 15px;
+    padding: 10px;
+  }
+
+  .coordinate-item {
+    padding: 10px 12px;
+  }
+}
+
+.edit-property-button:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .edit-property-container {
+    padding: 25px;
+  }
+
+  .edit-property-form {
+    grid-template-columns: 1fr;
+  }
+
+  .full-width,
+  .edit-property-button {
+    grid-column: span 1;
+  }
+
+  .edit-property-container h1 {
+    font-size: 1.8rem;
+  }
+}
+
+.edit-existing-images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 12px;
+}
+
+.edit-image-item {
+  width: 150px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.edit-property-preview {
+  width: 150px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.remove-property-image {
+  padding: 7px 12px;
+  border: none;
+  border-radius: 5px;
+  background: #dc3545;
+  color: white;
+  cursor: pointer;
+}
+
+.remove-property-image:hover {
+  background: #b02a37;
+}
+
+.selected-new-images {
+  margin-top: 12px;
+}
+
+.selected-new-images > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 8px 0;
+}

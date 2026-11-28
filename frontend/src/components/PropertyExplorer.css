@@ -1,0 +1,206 @@
+
+.property-explorer {
+  width: min(1200px, 94%);
+  margin: 0 auto;
+  padding: 32px 0 60px;
+}
+
+.explorer-section {
+  margin-bottom: 52px;
+}
+
+.explorer-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.explorer-heading h2 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  color: #172033;
+}
+
+.explorer-heading p {
+  margin: 0;
+  color: #64748b;
+}
+
+/* Property grid */
+.explorer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* Property card */
+.explorer-card {
+  background: #ffffff;
+  border-radius: 18px;
+  overflow: hidden;
+  min-width: 0;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+  border: none;
+}
+
+.explorer-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(37, 99, 235, 0.15);
+}
+
+/* Image */
+.explorer-image {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  background: #e2e8f0;
+  transition: transform 0.4s ease;
+}
+
+.explorer-card:hover .explorer-image {
+  transform: scale(1.05);
+}
+
+/* Property information */
+.explorer-card-body {
+  padding: 18px;
+}
+
+.explorer-card-body h3 {
+  margin: 12px 0 8px;
+  color: #333333;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+
+/* Source badge */
+.source-label {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: #dcfce7;
+  color: #166534;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.source-label.external {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+/* Location */
+.explorer-location {
+  min-height: 22px;
+  margin: 0 0 8px;
+  color: #64748b;
+  font-size: 0.95rem;
+}
+
+/* Price */
+.explorer-price {
+  margin: 0 0 14px;
+  color: #e74c3c;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* Details button */
+.explorer-details-btn {
+  display: inline-block;
+  padding: 10px 16px;
+  text-align: center;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.explorer-details-btn:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+/* Original listing link */
+.listing-link {
+  display: inline-block;
+  margin-left: 10px;
+  color: #2563eb;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.listing-link:hover {
+  text-decoration: underline;
+}
+
+/* Loading, empty and error messages */
+.explorer-message {
+  padding: 18px;
+  border-radius: 10px;
+  background: #f8fafc;
+  color: #64748b;
+}
+
+.explorer-message.error {
+  color: #b91c1c;
+}
+
+/* API attribution */
+.untera-attribution {
+  margin-top: 18px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.untera-attribution a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.untera-attribution a:hover {
+  text-decoration: underline;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .explorer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .property-explorer {
+    width: 92%;
+    padding-top: 20px;
+  }
+
+  .explorer-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .explorer-image {
+    height: 220px;
+  }
+
+  .explorer-heading h2 {
+    font-size: 24px;
+  }
+
+  .explorer-card-body {
+    padding: 16px;
+  }
+}
