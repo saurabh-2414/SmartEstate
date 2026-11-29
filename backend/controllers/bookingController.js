@@ -1,4 +1,4 @@
-const nodemailer = require('nodemailer');
+const { Resend } = require('resend');
 const Booking = require('../models/Booking'); // ✅ Import Booking model
 
 exports.processPayment = async (req, res) => {
@@ -38,38 +38,49 @@ exports.sendConfirmationEmail = async (req, res) => {
     const { email, bookingDetails } = req.body;
 
     if (!email) {
-      return res.status(400).json({ message: 'Email is required.' });
+      return res.status(400).json({
+        message: 'Email is required.',
+      });
     }
 
-    // ✅ Update booking status in DB
-    await Booking.findOneAndUpdate(
-      { email, paymentStatus: 'paid' },
-      { paymentStatus: 'paid' },
-      { new: true }
-    );
+    if (!process.env.RESEND_API_KEY) {
+      return res.status(500).json({
+        message: 'Resend API key is not configured.',
+      });
+    }
 
-    // Configure Nodemailer
-    const transporter = nodemailer.createTransport({
-      service: 'Gmail',
-      auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS,
-      },
-    });
+    const resend = new Resend(process.env.RESEND_API_KEY);
 
-    const mailOptions = {
-      from: process.env.EMAIL_USER,
+    const { data, error } = await resend.emails.send({
+      from: process.env.EMAIL_FROM || 'SmartEstate <onboarding@resend.dev>',
       to: email,
       subject: 'Booking Confirmation',
-      text: `Your booking was successful! Details: ${bookingDetails}`,
-    };
+      text: `Your booking was successful!\n\nDetails: ${
+        typeof bookingDetails === 'object'
+          ? JSON.stringify(bookingDetails, null, 2)
+          : bookingDetails || 'Your booking is confirmed.'
+      }`,
+    });
 
-    await transporter.sendMail(mailOptions);
+    if (error) {
+      console.error('Resend email error:', error);
+      return res.status(502).json({
+        message: 'Booking confirmation email could not be sent.',
+      });
+    }
 
-    res.status(200).json({ message: 'Confirmation email sent successfully.' });
+    console.log('Confirmation email sent:', data.id);
+
+    return res.status(200).json({
+      message: 'Confirmation email sent successfully.',
+    });
 
   } catch (error) {
     console.error('Error sending confirmation email:', error);
-    res.status(500).json({ message: 'Error sending confirmation email.' });
+
+    return res.status(500).json({
+      message: 'Error sending confirmation email.',
+    });
   }
 };
+  
