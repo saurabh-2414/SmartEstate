@@ -1,5 +1,5 @@
 
-const nodemailer = require("nodemailer");
+const { Resend } = require("resend");
 const mongoose = require("mongoose");
 
 const Property = require("../models/Property");
@@ -30,7 +30,7 @@ exports.contactOwner = async (req, res) => {
       });
     }
 
-    // 3. Validate mobile number (Indian 10-digit format)
+    // 3. Validate mobile number
     const phoneRegex = /^[6-9]\d{9}$/;
 
     if (!phoneRegex.test(phone.trim())) {
@@ -41,7 +41,6 @@ exports.contactOwner = async (req, res) => {
 
     // 4. Validate optional email
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
     const buyerEmail = email?.trim().toLowerCase() || "";
 
     if (buyerEmail && !emailRegex.test(buyerEmail)) {
@@ -85,19 +84,13 @@ exports.contactOwner = async (req, res) => {
 
     await inquiry.save();
 
-    // 8. Send optional email notification
-    if (property.contactEmail && process.env.EMAIL_USER && process.env.EMAIL_PASS) {
+    // 8. Send email notification using Resend
+    if (property.contactEmail && process.env.RESEND_API_KEY) {
       try {
-        const transporter = nodemailer.createTransport({
-          service: "gmail",
-          auth: {
-            user: process.env.EMAIL_USER,
-            pass: process.env.EMAIL_PASS,
-          },
-        });
+        const resend = new Resend(process.env.RESEND_API_KEY);
 
-        await transporter.sendMail({
-          from: `"SmartEstate" <${process.env.EMAIL_USER}>`,
+        const { data, error } = await resend.emails.send({
+          from: process.env.EMAIL_FROM || "SmartEstate <onboarding@resend.dev>",
           to: property.contactEmail,
           replyTo: buyerEmail || undefined,
           subject: `New Property Inquiry - ${property.name}`,
@@ -121,9 +114,17 @@ Regards,
 SmartEstate
           `,
         });
+
+        if (error) {
+          console.error("Resend inquiry email error:", error);
+        } else {
+          console.log("Inquiry notification email sent:", data.id);
+        }
       } catch (emailError) {
-        // Inquiry is already saved, so email failure won't lose it.
-        console.error("Inquiry saved, but email notification failed:", emailError);
+        console.error(
+          "Inquiry saved, but email notification failed:",
+          emailError
+        );
       }
     }
 
