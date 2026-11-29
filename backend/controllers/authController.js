@@ -1,6 +1,8 @@
+
 const crypto = require("crypto");
-const nodemailer = require("nodemailer");
+const { Resend } = require("resend");
 const User = require("../models/User");
+
 require("dotenv").config();
 
 exports.forgotPassword = async (req, res) => {
@@ -40,19 +42,22 @@ exports.forgotPassword = async (req, res) => {
 
     await user.save();
 
+    // Generate production or local frontend reset link.
+    const frontendUrl = (
+      process.env.FRONTEND_URL || "http://localhost:3000"
+    ).replace(/\/$/, "");
+
     const resetPasswordLink =
-      `http://localhost:3000/reset-password?token=${resetToken}`;
+      `${frontendUrl}/reset-password?token=${resetToken}`;
 
-    const transporter = nodemailer.createTransport({
-      service: "gmail",
-      auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS,
-      },
-    });
+    if (!process.env.RESEND_API_KEY) {
+      throw new Error("Resend API key is not configured.");
+    }
 
-    await transporter.sendMail({
-      from: `"SmartEstate" <${process.env.EMAIL_USER}>`,
+    const resend = new Resend(process.env.RESEND_API_KEY);
+
+    const { data, error } = await resend.emails.send({
+      from: process.env.EMAIL_FROM || "SmartEstate <onboarding@resend.dev>",
       to: user.email,
       subject: "SmartEstate - Password Reset",
       text: `
@@ -73,14 +78,21 @@ SmartEstate
       `,
     });
 
-    res.status(200).json({
+    if (error) {
+      console.error("Resend password reset email error:", error);
+      throw new Error("Unable to send password reset email.");
+    }
+
+    console.log("Password reset email sent:", data.id);
+
+    return res.status(200).json({
       message: "If an account exists, a password reset email will be sent.",
     });
 
   } catch (error) {
     console.error("Error in forgotPassword:", error);
 
-    res.status(500).json({
+    return res.status(500).json({
       message: "Server error, please try again later",
     });
   }
