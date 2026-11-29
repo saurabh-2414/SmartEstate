@@ -72,7 +72,7 @@ export default function ExternalPropertyDetails() {
                   ? image
                   : `https://untera.io${image}`
               }
-              alt={`${property.title} - image ${index + 1}`}
+              alt={`${property.title} - view ${index + 1}`}
               loading={index === 0 ? "eager" : "lazy"}
               onError={(event) => {
                 event.currentTarget.style.display = "none";
