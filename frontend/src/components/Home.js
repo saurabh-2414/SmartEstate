@@ -1,3 +1,4 @@
+import API_BASE_URL from "../apiConfig";
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FaBars, FaTimes } from 'react-icons/fa';
@@ -39,7 +40,7 @@ const Home = () => {
 
         try {
             const response = await axios.post(
-                'http://localhost:5000/api/contact',
+                `${API_BASE_URL}/api/contact`,
                 formData
             );
 

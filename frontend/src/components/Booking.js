@@ -1,3 +1,4 @@
+import API_BASE_URL from '../apiConfig';
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useNavigate, useLocation } from 'react-router-dom';
@@ -53,19 +54,25 @@ function Booking() {
     setIsLoading(true);
 
     try {
-      const paymentResponse = await axios.post('http://localhost:5000/api/booking/payment', {
-        amount: 100000,
-        email,
-        bookingDetails: `Property booking - ID: ${id}`,
-        propertyId: id,
-      });
+      const paymentResponse = await axios.post(
+        `${API_BASE_URL}/api/booking/payment`,
+        {
+          amount: 100000,
+          email,
+          bookingDetails: `Property booking - ID: ${id}`,
+          propertyId: id,
+        }
+      );
 
       if (paymentResponse.status === 200) {
         // ✅ Step 2: Send confirmation email
-        const confirmationResponse = await axios.post('http://localhost:5000/api/booking/confirmation', {
-          email,
-          bookingDetails: `Property booking - ID: ${id}`,
-        });
+        const confirmationResponse = await axios.post(
+          `${API_BASE_URL}/api/booking/confirmation`,
+          {
+            email,
+            bookingDetails: `Property booking - ID: ${id}`,
+          }
+        );
 
         if (confirmationResponse.status === 200) {
           alert('Booking confirmed and email sent!');

@@ -1,3 +1,4 @@
+import API_BASE_URL from "../apiConfig";
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { useParams, useNavigate } from "react-router-dom";
@@ -48,7 +49,7 @@ const PropertyDetails = () => {
     const fetchProperty = async () => {
       try {
         const response = await axios.get(
-          `http://localhost:5000/api/properties/${id}`,
+          `${API_BASE_URL}/api/properties/${id}`,
         );
 
         const propertyData = response.data;
@@ -160,7 +161,7 @@ const PropertyDetails = () => {
       const images = property.images.map((image) => {
         const imageUrl = image.startsWith("http")
           ? image
-          : `http://localhost:5000${image}`;
+          : `${API_BASE_URL}${image}`;
 
         return {
           original: imageUrl,
@@ -181,7 +182,7 @@ const PropertyDetails = () => {
   const downloadBrochure = async () => {
     try {
       const response = await axios({
-        url: `http://localhost:5000/api/properties/${id}/brochure`,
+        url: `${API_BASE_URL}/api/properties/${id}/brochure`,
         method: "GET",
         responseType: "blob",
       });

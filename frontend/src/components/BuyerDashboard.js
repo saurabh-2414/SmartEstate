@@ -1,3 +1,4 @@
+import API_BASE_URL from "../apiConfig";
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { Link } from "react-router-dom";
@@ -34,7 +35,7 @@ const BuyerDashboard = () => {
 
     const fetchData = async () => {
       try {
-        const userRes = await axios.get("http://localhost:5000/api/dashboard", {
+        const userRes = await axios.get(`${API_BASE_URL}/api/dashboard`, {
           headers: { Authorization: `Bearer ${token}` },
         });
 
@@ -47,7 +48,7 @@ const BuyerDashboard = () => {
         setSavedProperties(saved);
 
         const inquiryRes = await axios.get(
-          "http://localhost:5000/api/buyer/inquiries",
+          `${API_BASE_URL}/api/buyer/inquiries`,
           {
             headers: { Authorization: `Bearer ${token}` },
           },
@@ -193,7 +194,7 @@ const BuyerDashboard = () => {
                       src={
                         property.images[0].startsWith("http")
                           ? property.images[0]
-                          : `http://localhost:5000${property.images[0]}`
+                          : `${API_BASE_URL}${property.images[0]}`
                       }
                       alt={property.name}
                       className="buyer-property-img"
@@ -259,7 +260,7 @@ const BuyerDashboard = () => {
                         src={
                           inquiry.property.images[0].startsWith("http")
                             ? inquiry.property.images[0]
-                            : `http://localhost:5000${inquiry.property.images[0]}`
+                            : `${API_BASE_URL}${inquiry.property.images[0]}`
                         }
                         alt={inquiry.property.name}
                         className="buyer-inquiry-img"

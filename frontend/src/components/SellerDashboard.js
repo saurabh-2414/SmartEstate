@@ -1,4 +1,4 @@
-
+import API_BASE_URL from "../apiConfig";
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { Link } from "react-router-dom";
@@ -16,7 +16,7 @@ import {
 } from "react-icons/fa";
 import "./SellerDashboard.css";
 
-const API = "http://localhost:5000/api";
+const API = `${API_BASE_URL}/api`;
 
 const SellerDashboard = () => {
   const [user, setUser] = useState(null);
@@ -354,10 +354,10 @@ const SellerDashboard = () => {
                   {property.images?.length > 0 && (
                     <img
                       src={
-                        property.images[0].startsWith("http")
-                          ? property.images[0]
-                          : `http://localhost:5000${property.images[0]}`
-                      }
+                          property.images[0].startsWith("http")
+                            ? property.images[0]
+                            : `${API_BASE_URL}${property.images[0]}`
+                        }
                       alt={property.name}
                       className="seller-property-img"
                     />

@@ -1,10 +1,10 @@
-
+import API_BASE_URL from "../apiConfig";
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import "./PropertyExplorer.css";
 
-const API_BASE = "http://localhost:5000";
+const API_BASE = API_BASE_URL;
 
 function getImageUrl(image) {
   if (!image) return "/placeholder.jpg";
@@ -19,19 +19,13 @@ function getImageUrl(image) {
 }
 
 function PropertyCard({ property, external = false }) {
-    const navigate = useNavigate();
-  const images = external
-    ? property.images
-    : property.images;
+  const navigate = useNavigate();
+  const images = external ? property.images : property.images;
 
-  const firstImage = Array.isArray(images)
-    ? images[0]
-    : images;
+  const firstImage = Array.isArray(images) ? images[0] : images;
 
   const imageUrl = getImageUrl(
-    typeof firstImage === "string"
-      ? firstImage
-      : firstImage?.url
+    typeof firstImage === "string" ? firstImage : firstImage?.url,
   );
 
   const title = external
@@ -42,9 +36,7 @@ function PropertyCard({ property, external = false }) {
     ? [property.address, property.country].filter(Boolean).join(", ")
     : [property.city, property.state].filter(Boolean).join(", ");
 
-  const price = external
-    ? property.price_usd
-    : property.price;
+  const price = external ? property.price_usd : property.price;
 
   const currency = external ? "USD" : "INR";
 
@@ -66,32 +58,26 @@ function PropertyCard({ property, external = false }) {
           {external ? "Explore listing" : "My property"}
         </span>
 
-
-{external ? (
-  <button
-    className="explorer-details-btn"
-    onClick={() =>
-      navigate(
-        `/external-property/${encodeURIComponent(property.id)}`,
-        { state: { property } }
-      )
-    }
-  >
-    View Details
-  </button>
-) : (
-  <button
-    className="explorer-details-btn"
-    onClick={() =>
-      navigate(`/property/${property._id}`)
-    }
-  >
-    View Details
-  </button>
-)}
-
-
-
+        {external ? (
+          <button
+            className="explorer-details-btn"
+            onClick={() =>
+              navigate(
+                `/external-property/${encodeURIComponent(property.id)}`,
+                { state: { property } },
+              )
+            }
+          >
+            View Details
+          </button>
+        ) : (
+          <button
+            className="explorer-details-btn"
+            onClick={() => navigate(`/property/${property._id}`)}
+          >
+            View Details
+          </button>
+        )}
         <h3>{title}</h3>
         <p className="explorer-location">
           {location || "Location not available"}
@@ -99,14 +85,11 @@ function PropertyCard({ property, external = false }) {
 
         <p className="explorer-price">
           {price != null
-            ? new Intl.NumberFormat(
-                "en-IN",
-                {
-                  style: "currency",
-                  currency,
-                  maximumFractionDigits: 0,
-                }
-              ).format(Number(price))
+            ? new Intl.NumberFormat("en-IN", {
+                style: "currency",
+                currency,
+                maximumFractionDigits: 0,
+              }).format(Number(price))
             : "Price on request"}
         </p>
 
@@ -138,15 +121,11 @@ export default function PropertyExplorer() {
 
     async function loadMyProperties() {
       try {
-        const response = await axios.get(
-          `${API_BASE}/api/properties`
-        );
+        const response = await axios.get(`${API_BASE}/api/properties`);
 
         if (active) {
           const data = response.data;
-          setMyProperties(
-            Array.isArray(data) ? data : data.properties || []
-          );
+          setMyProperties(Array.isArray(data) ? data : data.properties || []);
         }
       } catch (error) {
         if (active) {
@@ -159,18 +138,14 @@ export default function PropertyExplorer() {
 
     async function loadExternalProperties() {
       try {
-        const response = await axios.get(
-          `${API_BASE}/api/external-properties`
-        );
+        const response = await axios.get(`${API_BASE}/api/external-properties`);
 
         if (active) {
           setExternalProperties(response.data.results || []);
         }
       } catch (error) {
         if (active) {
-          setExternalError(
-            "Explore listings are temporarily unavailable."
-          );
+          setExternalError("Explore listings are temporarily unavailable.");
         }
       } finally {
         if (active) setExternalLoading(false);
@@ -200,16 +175,11 @@ export default function PropertyExplorer() {
         ) : myError ? (
           <p className="explorer-message error">{myError}</p>
         ) : myProperties.length === 0 ? (
-          <p className="explorer-message">
-            No properties added yet.
-          </p>
+          <p className="explorer-message">No properties added yet.</p>
         ) : (
           <div className="explorer-grid">
             {myProperties.map((property) => (
-              <PropertyCard
-                key={property._id}
-                property={property}
-              />
+              <PropertyCard key={property._id} property={property} />
             ))}
           </div>
         )}
@@ -226,13 +196,11 @@ export default function PropertyExplorer() {
         {externalLoading ? (
           <p>Loading explore listings...</p>
         ) : externalError ? (
-          <p className="explorer-message error">
-            {externalError}
-          </p>
+          <p className="explorer-message error">{externalError}</p>
         ) : externalProperties.length === 0 ? (
           <p className="explorer-message">
-            No external listings were returned for India.
-            Try again later or check API coverage.
+            No external listings were returned for India. Try again later or
+            check API coverage.
           </p>
         ) : (
           <div className="explorer-grid">
@@ -248,11 +216,7 @@ export default function PropertyExplorer() {
 
         <p className="untera-attribution">
           Property data provided by{" "}
-          <a
-            href="https://untera.io"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a href="https://untera.io" target="_blank" rel="noopener noreferrer">
             Untera
           </a>
         </p>

@@ -1,3 +1,4 @@
+import API_BASE_URL from "../apiConfig";
 import React, { useState } from "react";
 import axios from "axios";
 import { Link } from "react-router-dom";
@@ -38,7 +39,7 @@ const Signup = () => {
 
     try {
       const response = await axios.post(
-        "http://localhost:5000/api/signup",
+       `${API_BASE_URL}/api/signup`,
         formData,
       );
       localStorage.setItem("token", response.data.token);

@@ -1,4 +1,4 @@
-
+import API_BASE_URL from "../apiConfig";
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { useNavigate, useParams } from "react-router-dom";
@@ -57,7 +57,7 @@ const EditProperty = () => {
         const token = localStorage.getItem("token");
 
         const response = await axios.get(
-          `http://localhost:5000/api/properties/${id}`,
+          `${API_BASE_URL}/api/properties/${id}`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -280,7 +280,7 @@ const EditProperty = () => {
       });
 
       await axios.put(
-        `http://localhost:5000/api/properties/${id}`,
+        `${API_BASE_URL}/api/properties/${id}`,
         data,
         {
           headers: {
@@ -548,7 +548,7 @@ const EditProperty = () => {
                       src={
                         image.startsWith("http")
                           ? image
-                          : `http://localhost:5000${image}`
+                          : `${API_BASE_URL}${image}`
                       }
                       alt={`Property ${index + 1}`}
                       className="edit-property-preview"

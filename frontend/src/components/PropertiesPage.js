@@ -1,3 +1,4 @@
+import API_BASE_URL from "../apiConfig";
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
@@ -23,7 +24,7 @@ const PropertiesPage = () => {
     const fetchProperties = async () => {
       try {
         const response = await axios.get(
-          "http://localhost:5000/api/properties",
+          `${API_BASE_URL}/api/properties`
         );
 
         setProperties(response.data);
@@ -44,7 +45,7 @@ const PropertiesPage = () => {
         setExternalError("");
 
         const response = await axios.get(
-          "http://localhost:5000/api/external-properties",
+           `${API_BASE_URL}/api/external-properties`,
         );
 
         const listings = Array.isArray(response.data)

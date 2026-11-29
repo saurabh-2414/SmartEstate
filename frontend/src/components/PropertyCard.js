@@ -1,5 +1,4 @@
-
-import React from 'react';
+import API_BASE_URL from "../apiConfig";
 import { useNavigate } from 'react-router-dom';
 import { FaHeart } from 'react-icons/fa';
 import './PropertyCard.css';
@@ -22,9 +21,7 @@ const PropertyCard = ({ property }) => {
       return image;
     }
 
-    return `http://localhost:5000/${
-      image.startsWith('/') ? image.slice(1) : image
-    }`;
+    return `${API_BASE_URL}/${image.startsWith('/') ? image.slice(1) : image}`;
   };
 
   // Open property details

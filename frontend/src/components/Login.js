@@ -1,3 +1,4 @@
+import API_BASE_URL from "../apiConfig";
 import React, { useState } from "react";
 import axios from "axios";
 import { Link, useLocation, useNavigate } from "react-router-dom";
@@ -27,8 +28,8 @@ const Login = () => {
 
     try {
       const response = await axios.post(
-        "http://localhost:5000/api/login",
-        formData,
+        `${API_BASE_URL}/api/login`,
+        { email: formData.email, password: formData.password }
       );
 
       localStorage.setItem("token", response.data.token);

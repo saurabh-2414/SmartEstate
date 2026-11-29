@@ -1,4 +1,4 @@
-
+import API_BASE_URL from "../apiConfig";
 import axios from "axios";
 import React, { useState } from "react";
 import "./ContactOwnerForm.css";
@@ -48,7 +48,7 @@ const ContactOwnerForm = ({ property, onClose }) => {
       setLoading(true);
 
       await axios.post(
-        "http://localhost:5000/api/contact-owner",
+        `${API_BASE_URL}/api/contact-owner`,
         {
           propertyId: property._id,
           name: name.trim(),
