@@ -299,7 +299,7 @@ const Home = () => {
             </button>
           </form>
 
-          <p>Email: info@smartestate.com | Phone: (+91) 9131303145</p>
+          <p>Email: info@smartestate.com</p>
 
           <p>&copy; 2026 SmartEstate. All rights reserved.</p>
         </div>
