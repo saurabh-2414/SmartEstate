@@ -339,3 +339,186 @@
     font-size: 1.7rem;
   }
 }
+
+/* =========================================
+   PROPERTIES PAGE - RESPONSIVE DESIGN
+========================================= */
+
+/* Prevent width overflow */
+.properties-page,
+.properties-page * {
+  box-sizing: border-box;
+}
+
+.properties-page .content-container {
+  width: 100%;
+  padding: 40px 20px;
+}
+
+/* Search bar improvements */
+.properties-page .search-bar {
+  width: 100%;
+  max-width: 700px;
+  min-width: 0;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.properties-page .search-bar input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  padding: 15px;
+  font-size: 1rem;
+}
+
+.properties-page .search-button {
+  flex: 0 0 50px;
+  width: 50px;
+  height: 50px;
+  min-width: 50px;
+  padding: 0;
+  margin: 0;
+}
+
+/* Property listing layout */
+.properties-page .property-list,
+.properties-page .explore-property-list {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  justify-items: center;
+  padding: 0 10px 40px;
+}
+
+.properties-page .property-card,
+.properties-page .explore-property-card {
+  width: 100%;
+  max-width: 360px;
+  min-width: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.properties-page .property-info,
+.properties-page .explore-property-info {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.properties-page .property-type,
+.properties-page .property-price,
+.properties-page .property-size,
+.properties-page .property-address {
+  overflow-wrap: anywhere;
+}
+
+/* Tablet */
+@media screen and (max-width: 768px) {
+
+  .properties-page .content-container {
+    padding: 25px 16px;
+  }
+
+  .properties-page .content-container h1 {
+    font-size: 2rem;
+  }
+
+  .properties-page .search-bar {
+    max-width: 600px;
+  }
+
+  .properties-page .property-list,
+  .properties-page .explore-property-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .properties-page .smartestate-section h1,
+  .properties-page .explore-section h1 {
+    font-size: 1.7rem;
+  }
+}
+
+/* Mobile */
+@media screen and (max-width: 480px) {
+
+  .properties-page .content-container {
+    padding: 20px 12px;
+  }
+
+  .properties-page .content-container h1 {
+    font-size: 1.7rem;
+    line-height: 1.3;
+  }
+
+  /* Search bar */
+  .properties-page .search-bar {
+    width: 100%;
+    max-width: 100%;
+    padding: 6px;
+    gap: 4px;
+    margin-bottom: 25px;
+  }
+
+  .properties-page .search-bar input {
+    padding: 12px 10px;
+    font-size: 0.9rem;
+  }
+
+  .properties-page .search-bar input::placeholder {
+    font-size: 0.85rem;
+  }
+
+  .properties-page .search-button {
+    flex: 0 0 44px;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    border-radius: 50%;
+  }
+
+  .properties-page .search-button i {
+    font-size: 16px;
+  }
+
+  /* One property card per row */
+  .properties-page .property-list,
+  .properties-page .explore-property-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    padding: 0 4px 30px;
+  }
+
+  .properties-page .property-card,
+  .properties-page .explore-property-card {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+
+  .properties-page .property-image {
+    height: 200px;
+  }
+
+  .properties-page .property-info,
+  .properties-page .explore-property-info {
+    padding: 14px;
+  }
+
+  .properties-page .property-type {
+    font-size: 1.1rem;
+  }
+
+  .properties-page .property-price {
+    font-size: 1.3rem;
+  }
+
+  .properties-page .smartestate-section h1,
+  .properties-page .explore-section h1 {
+    font-size: 1.5rem;
+  }
+}
